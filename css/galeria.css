@@ -160,3 +160,128 @@ html[data-theme="light"] .memories-section { background:radial-gradient(circle a
   .memory-modal-text { padding: 18px 18px 26px; }
   .memory-modal-close { top: 8px; right: auto; margin: 8px 8px -50px auto; }
 }
+
+/* Cartões 3D de Instantes congelados: fotografia na frente, história no verso. */
+.memories-section .memory-card {
+  perspective: 1100px;
+  isolation: isolate;
+}
+.memories-section .memory-open {
+  display: block;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.memories-section .memory-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(.22,.68,.2,1);
+}
+.memories-section .memory-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 17px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.memories-section .memory-face--photo {
+  background: var(--surface);
+}
+.memories-section .memory-face--photo .memory-media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.memories-section .memory-photo-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(0,0,0,.62);
+  font-size: .74rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.memories-section .memory-face--details {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface);
+}
+.memories-section .memory-face--details::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 65%;
+  height: 170%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: translate(-50%,-50%) rotate(0deg);
+  animation: memory-border-spin 7s linear infinite;
+  opacity: .55;
+  pointer-events: none;
+}
+.memories-section .memory-body {
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: clamp(16px,2vw,24px);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: auto;
+}
+.memories-section .memory-body h3 {
+  font-size: clamp(.99rem,1.35vw,1.2rem);
+  overflow-wrap: anywhere;
+}
+.memories-section .memory-description {
+  font-size: clamp(.77rem,1vw,.87rem);
+}
+.memories-section .memory-detail-hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  right: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--surface);
+  font-size: .72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+@keyframes memory-border-spin {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .memories-section .memory-card:hover .memory-flip {
+    transform: rotateY(180deg);
+  }
+}
+.memories-section .memory-card.is-flipped .memory-flip,
+.memories-section .memory-open:focus-visible .memory-flip {
+  transform: rotateY(180deg);
+}
+@media (hover: none), (pointer: coarse) {
+  .memories-section .memory-photo-hint { font-size: 0; }
+  .memories-section .memory-photo-hint::after { content: "Toque para descobrir ↻"; font-size: .74rem; }
+  .memories-section .memory-detail-hint { font-size: 0; }
+  .memories-section .memory-detail-hint::after { content: "Toque para ampliar ↗"; font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memories-section .memory-flip { transition: none; }
+  .memories-section .memory-face--details::before { animation: none; }
+}

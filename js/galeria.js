@@ -82,7 +82,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const button = event.target.closest('.memory-open');
     if (!button) return;
     const card = button.closest('.memory-card');
-    const originalMedia = card?.querySelector('.memory-media');
+    if (!card) return;
+
+    // No toque: primeiro revela o verso; segundo amplia a fotografia.
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches && !card.classList.contains('is-flipped')) {
+      cards.forEach(item => {
+        item.classList.remove('is-flipped');
+        item.querySelector('.memory-open')?.setAttribute('aria-pressed', 'false');
+      });
+      card.classList.add('is-flipped');
+      button.setAttribute('aria-pressed', 'true');
+      return;
+    }
+
+    const originalMedia = card.querySelector('.memory-face--photo .memory-media');
     if (!originalMedia) return;
 
     const expandedMedia = modal.querySelector('.memory-modal-media');
@@ -97,6 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
       card.querySelector('.memory-description')?.textContent || '';
 
     if (typeof modal.showModal === 'function') modal.showModal();
+  });
+
+  // Ao sair da galeria no celular, os cartões voltam a mostrar a foto.
+  document.addEventListener('pointerdown', event => {
+    if (event.target.closest?.('.memory-card')) return;
+    cards.forEach(card => {
+      card.classList.remove('is-flipped');
+      card.querySelector('.memory-open')?.setAttribute('aria-pressed', 'false');
+    });
   });
 
   modal.querySelector('.memory-modal-close').addEventListener('click', () => modal.close());
