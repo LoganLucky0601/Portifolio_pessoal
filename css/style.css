@@ -358,7 +358,7 @@ h3 {
     border-radius: inherit;
     padding: 2px;
     background: conic-gradient(from var(--skill-angle, 0deg),
-        var(--habilidade-degrade-inicio) 0%, var(--habilidade-degrade-suave) 18%,
+        var(--habilidade-degrade-inicio) 70%, var(--habilidade-degrade-suave) 18%,
         var(--habilidade-degrade-meio) 40%, var(--habilidade-degrade-destaque) 48%,
         var(--habilidade-degrade-meio) 55%,
         var(--habilidade-degrade-inicio) 78%);
